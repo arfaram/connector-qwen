@@ -1,0 +1,32 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    ibexa.connector_ai.action_configuration.options.qwen_image_to_text_compound_validator:
+        class: Ibexa\ConnectorAi\Validation\Validator\CompoundValidator
+        arguments:
+            $validators: !tagged_iterator { tag: 'ibexa.connector_ai.action_configuration.options.validator.qwen_image_to_text' }
+        tags:
+            -   name: ibexa.connector_ai.action_configuration.options.validator
+                type: qwen-image-to-text
+
+    ibexa.connector_ai.action_configuration.options.qwen_text_to_text_compound_validator:
+        class: Ibexa\ConnectorAi\Validation\Validator\CompoundValidator
+        arguments:
+            $validators: !tagged_iterator { tag: 'ibexa.connector_ai.action_configuration.options.validator.qwen_text_to_text' }
+        tags:
+            -   name: ibexa.connector_ai.action_configuration.options.validator
+                type: qwen-text-to-text
+
+    ConnectorQwen\Validation\Validator\MaxTokensValidator:
+        tags:
+            -   name: ibexa.connector_ai.action_configuration.options.validator.qwen_image_to_text
+            -   name: ibexa.connector_ai.action_configuration.options.validator.qwen_text_to_text
+
+    ConnectorQwen\Validation\Validator\TemperatureValidator:
+        tags:
+            -   name: ibexa.connector_ai.action_configuration.options.validator.qwen_image_to_text
+            -   name: ibexa.connector_ai.action_configuration.options.validator.qwen_text_to_text
+

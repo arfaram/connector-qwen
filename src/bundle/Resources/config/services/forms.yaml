@@ -1,0 +1,45 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    ConnectorQwenBundle\Form\Type\:
+        resource: '../../Form/Type'
+        tags:
+            - { name: form.type }
+
+    ConnectorQwenBundle\Form\Type\TextToTextOptionsType:
+        arguments:
+            $models: '%ibexa.connector_qwen.text_to_text.models%'
+            $defaultModel: '%ibexa.connector_qwen.text_to_text.default_model%'
+            $defaultTemperature: '%ibexa.connector_qwen.text_to_text.default_temperature%'
+            $defaultMaxTokens: '%ibexa.connector_qwen.text_to_text.default_max_tokens%'
+        tags:
+            - { name: form.type }
+
+    ibexa.connector_ai.action_configuration.handler.qwen_text_to_text.form_mapper.options:
+        class: Ibexa\Bundle\ConnectorAi\Form\FormMapper\ActionConfiguration\ActionHandlerOptionsFormMapper
+        arguments:
+            $formType: 'ConnectorQwenBundle\Form\Type\TextToTextOptionsType'
+        tags:
+            -   name: ibexa.connector_ai.action_configuration.form_mapper.options
+                type: qwen-text-to-text
+
+    ConnectorQwenBundle\Form\Type\ImageToTextOptionsType:
+        arguments:
+            $models: '%ibexa.connector_qwen.image_to_text.models%'
+            $defaultModel: '%ibexa.connector_qwen.image_to_text.default_model%'
+            $defaultTemperature: '%ibexa.connector_qwen.image_to_text.default_temperature%'
+            $defaultMaxTokens: '%ibexa.connector_qwen.image_to_text.default_max_tokens%'
+        tags:
+            - { name: form.type }
+
+    ibexa.connector_ai.action_configuration.handler.qwen_image_to_text.form_mapper.options:
+        class: Ibexa\Bundle\ConnectorAi\Form\FormMapper\ActionConfiguration\ActionHandlerOptionsFormMapper
+        arguments:
+            $formType: 'ConnectorQwenBundle\Form\Type\ImageToTextOptionsType'
+        tags:
+            -   name: ibexa.connector_ai.action_configuration.form_mapper.options
+                type: qwen-image-to-text
+

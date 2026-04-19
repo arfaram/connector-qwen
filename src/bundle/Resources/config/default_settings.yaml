@@ -1,0 +1,4 @@
+parameters:
+    ibexa.site_access.config.default.connector_qwen.qwen.api_key: '%env(QWEN_API_KEY)%'
+    ibexa.site_access.config.default.connector_qwen.qwen.base_uri: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1'
+
